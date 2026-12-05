@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { IP } from "@/data/products";
 import { getIPTheme, getTransitionTiming, IPTheme } from "@/data/ipThemes";
+import { EASE_OUT } from "@/lib/motion";
 
 interface IPCardProps {
   ip: IP;
@@ -128,9 +129,10 @@ export function IPCard({ ip, onClick }: IPCardProps) {
   const cardStyles = useMemo(() => {
     if (!isHovered) {
       return {
-        background: "rgba(255, 255, 255, 0.02)",
-        border: "1px solid rgba(255, 255, 255, 0.08)",
-        borderRadius: "16px",
+        background: "var(--neo-surface)",
+        border: "1px solid rgba(255, 255, 255, 0.03)",
+        borderRadius: "20px",
+        boxShadow: "var(--neo-raised)",
       };
     }
 
@@ -146,8 +148,8 @@ export function IPCard({ ip, onClick }: IPCardProps) {
     <motion.article
       className="group relative overflow-hidden cursor-pointer"
       style={cardStyles}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
       onClick={onClick}
       animate={{
         scale: isHovered ? theme.hoverScale : 1,
@@ -309,7 +311,7 @@ export function IPCard({ ip, onClick }: IPCardProps) {
             height: isHovered ? "auto" : 0,
             opacity: isHovered ? 1 : 0,
           }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
+          transition={{ duration: 0.25, ease: EASE_OUT }}
         >
           <motion.div
             className="pt-4 mt-4"

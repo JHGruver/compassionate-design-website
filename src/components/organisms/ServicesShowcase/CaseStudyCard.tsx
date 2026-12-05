@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { CaseStudy } from "@/data/services";
+import { EASE_IN_OUT } from "@/lib/motion";
 
 interface CaseStudyCardProps {
   study: CaseStudy;
@@ -30,16 +31,19 @@ export function CaseStudyCard({ study, index, accentColor = "#F59E0B", onSelect 
   return (
     <div
       className="group relative"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
       onClick={handleClick}
     >
       <div
         className="relative overflow-hidden rounded-2xl transition-all duration-500 cursor-pointer"
         style={{
-          background: "rgba(255, 255, 255, 0.02)",
-          border: isHovered ? `1px solid ${accentColor}80` : "1px solid rgba(255, 255, 255, 0.08)",
-          boxShadow: isHovered ? `0 0 60px ${accentColor}25` : "none",
+          background: "var(--neo-surface)",
+          border: isHovered ? `1px solid ${accentColor}55` : "1px solid rgba(255, 255, 255, 0.03)",
+          boxShadow: isHovered
+            ? `var(--neo-raised-lg), 0 0 50px ${accentColor}18`
+            : "var(--neo-raised)",
+          transform: isHovered ? "translateY(-4px)" : "translateY(0)",
         }}
       >
         {/* Image Container - Larger aspect ratio for cleaner look */}
@@ -86,7 +90,7 @@ export function CaseStudyCard({ study, index, accentColor = "#F59E0B", onSelect 
               x: isHovered ? "100%" : "-100%",
               opacity: isHovered ? 1 : 0,
             }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: 0.8, ease: EASE_IN_OUT }}
             style={{
               background: `linear-gradient(90deg, transparent 0%, ${accentColor}40 50%, transparent 100%)`,
             }}

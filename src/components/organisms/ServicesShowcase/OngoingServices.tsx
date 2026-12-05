@@ -29,10 +29,11 @@ export function OngoingServices({ services, onCtaClick }: OngoingServicesProps) 
             style={{
               background: isBundle
                 ? "linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%)"
-                : "rgba(255, 255, 255, 0.02)",
+                : "var(--neo-surface)",
+              boxShadow: "var(--neo-raised)",
               border: isBundle
                 ? "1px solid rgba(0, 212, 255, 0.3)"
-                : "1px solid rgba(255, 255, 255, 0.08)",
+                : "1px solid rgba(255, 255, 255, 0.03)",
             }}
           >
             {/* Best Value Badge for bundle */}

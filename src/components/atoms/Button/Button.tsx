@@ -4,6 +4,7 @@ import { forwardRef, ButtonHTMLAttributes } from "react";
 import { motion, HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 import styles from "./Button.module.scss";
+import { SPRING } from "@/lib/motion";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "outline";
 type ButtonSize = "sm" | "md" | "lg";
@@ -54,7 +55,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           disabled={disabled || isLoading}
           whileHover={{ scale: 1.03, y: -2 }}
           whileTap={{ scale: 0.97 }}
-          transition={{ type: "spring", stiffness: 400, damping: 17 }}
+          transition={SPRING.press}
           {...props}
         >
           {/* Animated gradient background */}
@@ -100,11 +101,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     // Secondary, ghost, outline variants
     const variantStyles: Record<Exclude<ButtonVariant, "primary">, string> = {
       secondary:
-        "bg-background-tertiary/80 text-foreground border-2 border-white/10 hover:border-accent-cyan/50 hover:text-accent-cyan hover:bg-background-tertiary backdrop-blur-sm",
+        "neo-pill !rounded-xl text-foreground hover:text-accent-cyan hover:shadow-[var(--neo-raised)] active:shadow-[var(--neo-inset)]",
       ghost:
-        "bg-transparent text-foreground hover:text-accent-cyan hover:bg-white/5 border-2 border-transparent",
+        "bg-transparent text-foreground hover:text-accent-cyan hover:shadow-[var(--neo-raised-sm)] active:shadow-[var(--neo-inset)] border border-transparent",
       outline:
-        "bg-transparent border-2 border-accent-cyan/60 text-accent-cyan hover:bg-accent-cyan/10 hover:border-accent-cyan",
+        "neo-pill !rounded-xl text-accent-cyan hover:shadow-[var(--neo-raised)] active:shadow-[var(--neo-inset)] !border-accent-cyan/40",
     };
 
     return (
@@ -121,7 +122,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         disabled={disabled || isLoading}
         whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
+        whileTap={{ scale: 0.97 }}
+        transition={SPRING.press}
         {...props}
       >
         {isLoading ? (

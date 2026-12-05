@@ -43,8 +43,8 @@ export function ServiceTier({ tier, index, onCtaClick }: ServiceTierProps) {
         delay: index * 0.15,
         ease: [0.16, 1, 0.3, 1],
       }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
     >
       {/* Popular Badge */}
       {isHighlighted && (
@@ -64,17 +64,17 @@ export function ServiceTier({ tier, index, onCtaClick }: ServiceTierProps) {
         style={{
           background: isHighlighted
             ? "linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.02) 100%)"
-            : "rgba(255, 255, 255, 0.02)",
+            : "var(--neo-surface)",
           border: isHovered
-            ? `2px solid ${accentColor}`
+            ? `1px solid ${accentColor}`
             : isHighlighted
-              ? "2px solid rgba(245, 158, 11, 0.3)"
-              : "1px solid rgba(255, 255, 255, 0.08)",
+              ? "1px solid rgba(245, 158, 11, 0.35)"
+              : "1px solid rgba(255, 255, 255, 0.03)",
           boxShadow: isHovered
-            ? `0 0 40px ${accentColor}20`
+            ? `var(--neo-raised-lg), 0 0 40px ${accentColor}20`
             : isHighlighted
-              ? "0 0 30px rgba(245, 158, 11, 0.1)"
-              : "none",
+              ? "var(--neo-raised), 0 0 30px rgba(245, 158, 11, 0.1)"
+              : "var(--neo-raised)",
           transform: isHovered ? "translateY(-8px)" : "translateY(0)",
         }}
       >

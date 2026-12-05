@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { EASE_OUT } from "@/lib/motion";
 
 interface LoadingAnimationProps {
   onComplete: () => void;
@@ -80,7 +81,7 @@ export function LoadingAnimation({ onComplete }: LoadingAnimationProps) {
                       pathLength: phase === "grid" || phase === "particles" ? 1 : 1,
                       opacity: phase === "reveal" ? 0 : 0.3,
                     }}
-                    transition={{ duration: 1, ease: "easeOut" }}
+                    transition={{ duration: 1, ease: EASE_OUT }}
                   />
                 </pattern>
               </defs>
@@ -118,7 +119,7 @@ export function LoadingAnimation({ onComplete }: LoadingAnimationProps) {
                     transition={{
                       duration: phase === "reveal" ? 0.6 : 0.8,
                       delay: particle.id * 0.02,
-                      ease: "easeOut",
+                      ease: EASE_OUT,
                     }}
                   />
                 ))}
@@ -135,7 +136,7 @@ export function LoadingAnimation({ onComplete }: LoadingAnimationProps) {
               scale: phase === "reveal" ? 1.1 : 1,
               y: phase === "reveal" ? -20 : 0,
             }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.5, ease: EASE_OUT }}
           >
             <motion.h1
               className="text-4xl md:text-6xl font-bold gradient-text"

@@ -45,8 +45,8 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         delay: index * 0.1,
         ease: [0.16, 1, 0.3, 1],
       }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
     >
       <div
         className={cn(

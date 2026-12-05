@@ -23,7 +23,7 @@ export function IPGallery() {
   return (
     <section
       id="portfolio"
-      className="relative py-32 px-6 overflow-hidden"
+      className="relative py-20 md:py-32 px-4 sm:px-6 overflow-hidden"
     >
       {/* Background */}
       <div className="absolute inset-0 grid-background opacity-15" />
@@ -53,7 +53,7 @@ export function IPGallery() {
 
         {/* Filter Pills */}
         <AnimatedContainer animation="fadeInUp" delay={0.3}>
-          <div className="flex flex-wrap justify-center gap-3 mb-16">
+          <div className="flex flex-wrap justify-center gap-3 mb-12 md:mb-16">
             {[
               { value: "all", label: "All IPs", count: ips.length },
               { value: "sdk", label: "SDK Products", count: sdkProducts.length },
@@ -63,11 +63,8 @@ export function IPGallery() {
               <button
                 key={option.value}
                 onClick={() => setFilter(option.value as typeof filter)}
-                className={`px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm ${
-                  filter === option.value
-                    ? "bg-accent-cyan text-background"
-                    : "glass text-foreground hover:border-accent-cyan/50"
-                }`}
+                aria-pressed={filter === option.value}
+                className="neo-pill px-4 sm:px-5 py-2.5 font-medium text-sm text-foreground hover:text-accent-cyan"
               >
                 {option.label}
                 <span className="ml-2 opacity-60">({option.count})</span>

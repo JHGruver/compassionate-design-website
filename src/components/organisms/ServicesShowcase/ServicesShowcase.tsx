@@ -278,8 +278,9 @@ export function ServicesShowcase() {
             <motion.div
               className="rounded-2xl p-8 md:p-12"
               style={{
-                background: "rgba(255, 255, 255, 0.02)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                background: "var(--neo-surface)",
+                border: "1px solid rgba(255, 255, 255, 0.03)",
+                boxShadow: "var(--neo-raised-lg)",
               }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

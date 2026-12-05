@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { CaseStudy } from "@/data/services";
+import { EASE_OUT } from "@/lib/motion";
 
 interface CaseStudyModalProps {
   study: CaseStudy | null;
@@ -77,7 +78,7 @@ export function CaseStudyModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
+          transition={{ duration: 0.4, ease: EASE_OUT }}
         >
           {/* Backdrop with blur */}
           <motion.div

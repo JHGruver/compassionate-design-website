@@ -43,8 +43,9 @@ export function ComparisonCard({
       <div
         className="rounded-2xl overflow-hidden"
         style={{
-          background: "rgba(255, 255, 255, 0.02)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "var(--neo-surface)",
+          border: "1px solid rgba(255, 255, 255, 0.03)",
+          boxShadow: "var(--neo-raised)",
         }}
       >
         {/* Images Row */}

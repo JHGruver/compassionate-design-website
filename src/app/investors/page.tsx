@@ -59,7 +59,7 @@ function InvestorContent() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background overflow-x-hidden">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 glass py-4">
         <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">

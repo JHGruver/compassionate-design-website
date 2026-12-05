@@ -119,8 +119,8 @@ export function TeamCard({ division, index }: TeamCardProps) {
         delay: index * 0.15,
         ease: [0.16, 1, 0.3, 1],
       }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
     >
       <motion.div
         className="relative overflow-hidden rounded-2xl"
@@ -129,8 +129,9 @@ export function TeamCard({ division, index }: TeamCardProps) {
         }}
         transition={{ duration: 0.4 }}
         style={{
-          background: "rgba(255, 255, 255, 0.02)",
-          border: `1px solid ${isHovered ? division.color : "rgba(255,255,255,0.08)"}`,
+          background: "var(--neo-surface)",
+          boxShadow: isHovered ? "var(--neo-raised-lg)" : "var(--neo-raised)",
+          border: `1px solid ${isHovered ? division.color : "rgba(255,255,255,0.03)"}`,
         }}
       >
         {/* Image Container - animates height on hover */}

@@ -57,7 +57,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-foreground-muted hover:text-foreground transition-colors"
+                    className="inline-block py-1.5 text-foreground-muted hover:text-foreground transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -76,7 +76,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-foreground-muted hover:text-foreground transition-colors"
+                    className="inline-block py-1.5 text-foreground-muted hover:text-foreground transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -97,7 +97,7 @@ export function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-foreground-muted hover:text-foreground transition-colors inline-flex items-center gap-2"
+                    className="py-1.5 text-foreground-muted hover:text-foreground transition-colors inline-flex items-center gap-2"
                   >
                     {link.label}
                     <svg
@@ -125,16 +125,16 @@ export function Footer() {
           <p className="text-sm text-foreground-muted">
             © {currentYear} Compassionate Design LLC. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 sm:gap-6">
             <Link
               href="/privacy"
-              className="text-sm text-foreground-muted hover:text-foreground transition-colors"
+              className="inline-block py-2 text-sm text-foreground-muted hover:text-foreground transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms"
-              className="text-sm text-foreground-muted hover:text-foreground transition-colors"
+              className="inline-block py-2 text-sm text-foreground-muted hover:text-foreground transition-colors"
             >
               Terms of Service
             </Link>

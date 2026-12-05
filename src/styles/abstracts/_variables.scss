@@ -7,9 +7,9 @@
 // ----------------------------------------
 
 // Backgrounds (Dark Theme)
-$color-background: #0A0A0F;
-$color-background-secondary: #12121A;
-$color-background-tertiary: #1A1A25;
+$color-background: #0D0D14;
+$color-background-secondary: #15151F;
+$color-background-tertiary: #1C1C28;
 
 // Foreground (Text)
 $color-foreground: #EDEDED;
@@ -47,6 +47,16 @@ $color-info: $color-accent-cyan;
 $glass-background: rgba($color-background-secondary, 0.8);
 $glass-border: rgba(255, 255, 255, 0.1);
 $glass-border-hover: rgba(255, 255, 255, 0.2);
+
+// Neumorphism (dark soft-UI): a light and a dark shadow on one surface
+$neo-surface: #15151F;
+$neo-light: rgba(255, 255, 255, 0.045);
+$neo-dark: rgba(0, 0, 0, 0.6);
+$neo-raised: -6px -6px 16px $neo-light, 8px 8px 22px $neo-dark, inset 1px 1px 0 rgba(255, 255, 255, 0.05);
+$neo-raised-lg: -10px -10px 28px $neo-light, 14px 14px 36px $neo-dark, inset 1px 1px 0 rgba(255, 255, 255, 0.06);
+$neo-raised-sm: -3px -3px 8px $neo-light, 4px 4px 12px $neo-dark, inset 1px 1px 0 rgba(255, 255, 255, 0.04);
+$neo-inset: inset 5px 5px 12px rgba(0, 0, 0, 0.6), inset -4px -4px 10px rgba(255, 255, 255, 0.035);
+$neo-gradient: linear-gradient(145deg, #191925, #12121b);
 
 // Glow Colors (at various opacities)
 $glow-cyan-50: rgba($color-accent-cyan, 0.5);

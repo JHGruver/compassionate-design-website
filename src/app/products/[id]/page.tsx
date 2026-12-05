@@ -8,6 +8,8 @@ import { motion } from "framer-motion";
 import { ips } from "@/data/products";
 import { getIPTheme, getTransitionTiming } from "@/data/ipThemes";
 import { InterestModal } from "@/components/organisms/InterestModal";
+import { ProductGallery } from "@/components/organisms/ProductGallery";
+import { EASE_OUT } from "@/lib/motion";
 
 // Back arrow icon
 const ArrowLeftIcon = () => (
@@ -70,6 +72,9 @@ export default function ProductPage() {
 
   const isInvestment = ip.category === "investment";
   const isLab = ip.category === "lab";
+  const ipIndex = ips.findIndex((p) => p.id === ip.id);
+  const prevIp = ips[(ipIndex - 1 + ips.length) % ips.length];
+  const nextIp = ips[(ipIndex + 1) % ips.length];
 
   return (
     <div
@@ -91,14 +96,15 @@ export default function ProductPage() {
 
       {/* Back navigation */}
       <motion.div
-        className="fixed top-6 left-6 z-50"
+        className="fixed left-4 md:left-6 z-50"
+        style={{ top: "max(env(safe-area-inset-top), 1rem)" }}
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, ease: transitionTiming }}
       >
         <button
-          onClick={() => router.push("/")}
-          className="group flex items-center gap-3 px-4 py-3 rounded-full backdrop-blur-md transition-all duration-300"
+          onClick={() => router.push("/labs")}
+          className="group flex items-center gap-2 md:gap-3 px-3.5 md:px-4 py-2.5 md:py-3 rounded-full backdrop-blur-md transition-all duration-300 active:scale-95"
           style={{
             backgroundColor: `${theme.background}CC`,
             border: `1px solid ${theme.primary}40`,
@@ -107,15 +113,15 @@ export default function ProductPage() {
         >
           <ArrowLeftIcon />
           <span className="font-medium" style={{ fontFamily: theme.fontFamily }}>
-            Back to Portfolio
+            Back to Labs
           </span>
         </button>
       </motion.div>
 
       {/* Hero Section with full-width image */}
-      <div className="relative h-[60vh] min-h-[500px] overflow-hidden">
+      <div className="relative h-[46vh] min-h-[320px] md:h-[60vh] md:min-h-[500px] overflow-hidden">
         <Image
-          src={ip.image}
+          src={ip.heroImage ?? ip.image}
           alt={ip.title}
           fill
           className="object-cover"
@@ -142,7 +148,7 @@ export default function ProductPage() {
       </div>
 
       {/* Content Section */}
-      <div className="relative z-10 -mt-32 px-6 pb-24">
+      <div className="relative z-10 -mt-20 md:-mt-32 px-4 sm:px-6 pb-20 md:pb-24">
         <div className="max-w-4xl mx-auto">
           {/* Title Block */}
           <motion.div
@@ -168,7 +174,7 @@ export default function ProductPage() {
 
             {/* Title */}
             <h1
-              className="text-5xl md:text-7xl mb-4"
+              className="text-4xl sm:text-5xl md:text-7xl mb-4 break-words"
               style={{
                 fontFamily: theme.fontFamily,
                 fontWeight: theme.fontWeight,
@@ -181,7 +187,7 @@ export default function ProductPage() {
 
             {/* Tagline */}
             <p
-              className="text-2xl md:text-3xl"
+              className="text-xl sm:text-2xl md:text-3xl"
               style={{ color: `${theme.text}BB` }}
             >
               {ip.tagline}
@@ -222,6 +228,56 @@ export default function ProductPage() {
             </p>
           </motion.div>
 
+          {/* At a glance */}
+          {ip.facts && ip.facts.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: EASE_OUT }}
+              className="mb-14 md:mb-16 grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4"
+            >
+              {ip.facts.map((f) => (
+                <div
+                  key={f.label}
+                  className="p-4 md:p-5"
+                  style={{
+                    background: "var(--neo-surface)",
+                    boxShadow: "var(--neo-raised-sm)",
+                    border: "1px solid rgba(255,255,255,0.03)",
+                    borderRadius: "16px",
+                  }}
+                >
+                  <p className="text-[11px] uppercase tracking-widest mb-1.5" style={{ color: `${theme.text}77` }}>
+                    {f.label}
+                  </p>
+                  <p className="font-semibold leading-snug" style={{ color: theme.text }}>
+                    {f.value}
+                  </p>
+                </div>
+              ))}
+            </motion.div>
+          )}
+
+          {/* Gallery */}
+          {ip.gallery && ip.gallery.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.8, ease: EASE_OUT }}
+              className="mb-14 md:mb-16"
+            >
+              <h2
+                className="text-xl uppercase tracking-wider mb-6"
+                style={{ color: theme.primary, fontFamily: theme.fontFamily, letterSpacing: theme.letterSpacing }}
+              >
+                {ip.gallery.every((g) => g.kind === "art") ? "Art & Pages" : "Screenshots"}
+              </h2>
+              <ProductGallery images={ip.gallery} title={ip.title} theme={theme} />
+            </motion.div>
+          )}
+
           {/* Features */}
           {ip.features && ip.features.length > 0 && (
             <motion.div
@@ -247,17 +303,20 @@ export default function ProductPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-                    className="p-6 rounded-lg"
+                    className="p-5 md:p-6"
                     style={{
-                      backgroundColor: `${theme.primary}10`,
-                      border: `1px solid ${theme.primary}30`,
-                      borderRadius: theme.borderRadius,
+                      background: "var(--neo-surface)",
+                      boxShadow: "var(--neo-raised-sm)",
+                      border: "1px solid rgba(255,255,255,0.03)",
+                      borderRadius: "16px",
                     }}
                   >
                     <div
-                      className="w-2 h-2 rounded-full mb-3"
-                      style={{ backgroundColor: theme.primary }}
-                    />
+                      className="text-xs font-mono mb-3"
+                      style={{ color: theme.primary }}
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
                     <p style={{ color: theme.text }}>{feature}</p>
                   </motion.div>
                 ))}
@@ -375,7 +434,7 @@ export default function ProductPage() {
               Development Stage
             </h2>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1.5 sm:gap-4">
               {["concept", "prototype", "alpha", "beta", "production"].map((stage, i) => {
                 const stageIndex = ["concept", "prototype", "alpha", "beta", "production"].indexOf(ip.developmentStage);
                 const isActive = i <= stageIndex;
@@ -391,7 +450,7 @@ export default function ProductPage() {
                       }}
                     />
                     <p
-                      className="text-xs uppercase tracking-wider text-center"
+                      className="text-[9px] sm:text-xs uppercase tracking-normal sm:tracking-wider text-center"
                       style={{
                         color: isActive ? theme.text : `${theme.text}50`,
                         fontWeight: isCurrent ? 700 : 400,
@@ -417,7 +476,7 @@ export default function ProductPage() {
                 href={ip.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block px-10 py-5 text-lg font-bold rounded-lg transition-all duration-300 hover:scale-105"
+                className="inline-block w-full sm:w-auto px-8 md:px-10 py-4 md:py-5 text-base md:text-lg font-bold rounded-lg transition-all duration-300 hover:scale-105 active:scale-95"
                 style={{
                   background: theme.gradient,
                   color: theme.text === "#1A1A1A" ? "#FFFFFF" : theme.background.includes("255") ? "#1A1A1A" : "#FFFFFF",
@@ -451,6 +510,39 @@ export default function ProductPage() {
           </motion.div>
         </div>
       </div>
+
+      {/* Previous / next project */}
+      <nav className="relative z-10 px-4 sm:px-6 pb-16" aria-label="More projects">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+          {[
+            { label: "Previous", item: prevIp, align: "text-left" },
+            { label: "Next", item: nextIp, align: "sm:text-right" },
+          ].map(({ label, item, align }) =>
+            item ? (
+              <Link
+                key={label}
+                href={`/products/${item.id}`}
+                className={`block p-5 transition-transform duration-500 active:scale-[0.98] hover:-translate-y-1 ${align}`}
+                style={{
+                  background: "var(--neo-surface)",
+                  boxShadow: "var(--neo-raised)",
+                  border: "1px solid rgba(255,255,255,0.03)",
+                  borderRadius: "18px",
+                  color: theme.text,
+                }}
+              >
+                <span className="text-[11px] uppercase tracking-widest" style={{ color: `${theme.text}77` }}>
+                  {label}
+                </span>
+                <span className="block text-lg font-bold mt-1">{item.title}</span>
+                <span className="block text-sm mt-0.5" style={{ color: `${theme.text}99` }}>
+                  {item.tagline}
+                </span>
+              </Link>
+            ) : null
+          )}
+        </div>
+      </nav>
 
       {/* Bottom accent line */}
       <div

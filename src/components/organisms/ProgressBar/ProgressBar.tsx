@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { EASE_OUT } from "@/lib/motion";
 
 const sections = [
   { id: "hero", label: "Home" },
@@ -66,9 +67,9 @@ export function ProgressBar() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 20 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
+          transition={{ duration: 0.3, ease: EASE_OUT }}
+          onPointerEnter={(e) => e.pointerType === "mouse" && setIsHovered(true)}
+          onPointerLeave={() => setIsHovered(false)}
           aria-label="Page navigation"
         >
           <div className="relative flex flex-col items-end gap-6">
@@ -87,7 +88,7 @@ export function ProgressBar() {
               animate={{
                 height: `${(activeSection / (sections.length - 1)) * 100}%`,
               }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              transition={{ duration: 0.4, ease: EASE_OUT }}
             />
 
             {sections.map((section, index) => {
@@ -156,7 +157,7 @@ export function ProgressBar() {
                         transition={{
                           duration: 2,
                           repeat: Infinity,
-                          ease: "easeOut",
+                          ease: EASE_OUT,
                         }}
                       />
                     )}
