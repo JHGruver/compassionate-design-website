@@ -26,13 +26,15 @@ export function Satellite({
   const initialAngle = (index / totalCount) * 360;
 
   // Determine status indicator color
-  const statusColor = ip.category === "sdk"
-    ? ip.status === "available"
-      ? "#00F5FF"
-      : ip.status === "beta"
-        ? "#A855F7"
-        : "#10B981"
-    : "#FF006E";
+  const statusColor = ip.category === "lab"
+    ? "#38BDF8"
+    : ip.category === "sdk"
+      ? ip.status === "available"
+        ? "#00F5FF"
+        : ip.status === "beta"
+          ? "#A855F7"
+          : "#10B981"
+      : "#FF006E";
 
   // Map orbit radius from data (1.2-3.8) to percentage of container (25%-48%)
   const orbitRadiusPercent = ((ip.orbitRadius - 1.2) / (3.8 - 1.2)) * (48 - 25) + 25;
@@ -134,7 +136,7 @@ export function Satellite({
               className="text-xs font-bold uppercase tracking-wider"
               style={{ color: statusColor }}
             >
-              {ip.category === "sdk" ? `SDK ${ip.status.toUpperCase()}` : "SEEKING INVESTMENT"}
+              {ip.category === "lab" ? "LAB PROJECT" : ip.category === "sdk" ? `SDK ${ip.status.toUpperCase()}` : "SEEKING INVESTMENT"}
             </div>
           </div>
           {/* Tooltip arrow */}

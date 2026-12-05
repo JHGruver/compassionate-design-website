@@ -3,7 +3,7 @@ import { IPGallery } from "@/components/organisms/IPGallery";
 export const metadata = {
   title: "Labs | Compassionate Design",
   description:
-    "Explore our portfolio of 12 intellectual properties — SDK products and investment opportunities built with compassionate design principles.",
+    "Explore our portfolio of intellectual properties — SDK products, investment opportunities, and the games, stories and tools we are building in the lab.",
 };
 
 export default function LabsPage() {

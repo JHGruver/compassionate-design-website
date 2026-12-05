@@ -5,18 +5,20 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { AnimatedContainer } from "@/components/atoms/AnimatedContainer";
-import { ips, getSDKProducts, getInvestmentIPs } from "@/data/products";
+import { ips, getSDKProducts, getInvestmentIPs, getLabProjects } from "@/data/products";
 import { IPCard } from "./IPCard";
 
 export function IPGallery() {
   const router = useRouter();
-  const [filter, setFilter] = useState<"all" | "sdk" | "investment">("all");
+  const [filter, setFilter] = useState<"all" | "sdk" | "investment" | "lab">("all");
 
   const sdkProducts = getSDKProducts();
   const investmentIPs = getInvestmentIPs();
+  const labProjects = getLabProjects();
 
   const showSDK = filter === "all" || filter === "sdk";
   const showInvestment = filter === "all" || filter === "investment";
+  const showLab = filter === "all" || filter === "lab";
 
   return (
     <section
@@ -37,7 +39,7 @@ export function IPGallery() {
 
           <AnimatedContainer animation="fadeInUp" delay={0.1}>
             <h2 className="display-lg mb-6">
-              <span className="text-foreground">12 IPs.</span>{" "}
+              <span className="text-foreground">{ips.length} IPs.</span>{" "}
               <span className="gradient-text">Infinite Potential.</span>
             </h2>
           </AnimatedContainer>
@@ -56,6 +58,7 @@ export function IPGallery() {
               { value: "all", label: "All IPs", count: ips.length },
               { value: "sdk", label: "SDK Products", count: sdkProducts.length },
               { value: "investment", label: "Investment Opportunities", count: investmentIPs.length },
+              { value: "lab", label: "In the Lab", count: labProjects.length },
             ].map((option) => (
               <button
                 key={option.value}
@@ -123,6 +126,7 @@ export function IPGallery() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
+              className="mb-20"
             >
               {/* Section Header */}
               <div className="flex items-center gap-4 mb-8">
@@ -139,6 +143,46 @@ export function IPGallery() {
               {/* Card Grid - 2 per row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {investmentIPs.map((ip, index) => (
+                  <motion.div
+                    key={ip.id}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                  >
+                    <IPCard ip={ip} onClick={() => router.push(`/products/${ip.id}`)} />
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Lab Projects Section */}
+        <AnimatePresence mode="wait">
+          {showLab && (
+            <motion.div
+              key="lab-section"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              {/* Section Header */}
+              <div className="flex items-center gap-4 mb-8">
+                <div className="flex items-center gap-3">
+                  <div className="w-2 h-8 rounded-full bg-accent-cyan" />
+                  <div>
+                    <h3 className="text-2xl font-bold text-foreground">In the Lab</h3>
+                    <p className="text-sm text-foreground-muted">Games, stories and tools we are building</p>
+                  </div>
+                </div>
+                <div className="flex-1 h-px bg-gradient-to-r from-accent-cyan/30 to-transparent" />
+              </div>
+
+              {/* Card Grid - 2 per row */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {labProjects.map((ip, index) => (
                   <motion.div
                     key={ip.id}
                     initial={{ opacity: 0, y: 30 }}

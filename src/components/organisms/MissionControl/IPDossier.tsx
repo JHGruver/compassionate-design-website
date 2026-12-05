@@ -16,6 +16,7 @@ export function IPDossier({ ip, onClose }: IPDossierProps) {
     beta: { label: "BETA ACCESS", color: "#A855F7" },
     alpha: { label: "ALPHA ACCESS", color: "#10B981" },
     "seeking-investment": { label: "SEEKING INVESTMENT", color: "#FF006E" },
+    "in-development": { label: "IN DEVELOPMENT", color: "#38BDF8" },
     concept: { label: "CONCEPT PHASE", color: "#F59E0B" },
   };
 
@@ -129,6 +130,8 @@ export function IPDossier({ ip, onClose }: IPDossierProps) {
             </div>
           )}
 
+          {ip.category !== "lab" && (
+            <>
           {/* Investor Data */}
           <div className="glass rounded-xl p-5 space-y-4">
             <h4 className="text-sm font-mono text-accent-cyan mb-4 uppercase tracking-wider flex items-center gap-2">
@@ -206,6 +209,8 @@ export function IPDossier({ ip, onClose }: IPDossierProps) {
           <p className="text-xs text-foreground-muted text-center pt-4 border-t border-glass-border">
             This information is confidential. By accessing this dossier, you agree to Compassionate Design&apos;s NDA terms.
           </p>
+            </>
+          )}
         </div>
       </motion.div>
     </>

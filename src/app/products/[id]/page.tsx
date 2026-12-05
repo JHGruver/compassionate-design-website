@@ -24,6 +24,7 @@ const StatusBadge = ({ status, theme }: { status: string; theme: ReturnType<type
     beta: "Beta",
     alpha: "Alpha",
     "seeking-investment": "Seeking Investment",
+    "in-development": "In Development",
     concept: "Concept",
   };
 
@@ -68,6 +69,7 @@ export default function ProductPage() {
   }
 
   const isInvestment = ip.category === "investment";
+  const isLab = ip.category === "lab";
 
   return (
     <div
@@ -159,7 +161,7 @@ export default function ProductPage() {
                   border: `1px solid ${theme.secondary}40`,
                 }}
               >
-                {isInvestment ? "Investment Opportunity" : "SDK Product"}
+                {isLab ? "Lab Project" : isInvestment ? "Investment Opportunity" : "SDK Product"}
               </span>
               <StatusBadge status={ip.status} theme={theme} />
             </div>
@@ -264,6 +266,7 @@ export default function ProductPage() {
           )}
 
           {/* Market & Investment Info */}
+          {!isLab && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -352,6 +355,7 @@ export default function ProductPage() {
               </div>
             </div>
           </motion.div>
+          )}
 
           {/* Development Stage */}
           <motion.div
@@ -427,21 +431,23 @@ export default function ProductPage() {
                 Explore {ip.title}
               </a>
             )}
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className={`px-10 py-5 text-lg font-bold rounded-lg transition-all duration-300 hover:scale-105 ${ip.link ? "" : ""}`}
-              style={{
-                background: ip.link ? "transparent" : theme.gradient,
-                color: ip.link ? theme.primary : theme.text === "#1A1A1A" ? "#FFFFFF" : theme.background.includes("255") ? "#1A1A1A" : "#FFFFFF",
-                borderRadius: theme.borderRadius,
-                boxShadow: ip.link ? "none" : `0 10px 40px ${theme.glowColor}40`,
-                fontFamily: theme.fontFamily,
-                letterSpacing: theme.letterSpacing,
-                border: ip.link ? `2px solid ${theme.primary}40` : "none",
-              }}
-            >
-              {isInvestment ? "Request Investment Package" : "Get Started with SDK"}
-            </button>
+            {!isLab && (
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className={`px-10 py-5 text-lg font-bold rounded-lg transition-all duration-300 hover:scale-105 ${ip.link ? "" : ""}`}
+                style={{
+                  background: ip.link ? "transparent" : theme.gradient,
+                  color: ip.link ? theme.primary : theme.text === "#1A1A1A" ? "#FFFFFF" : theme.background.includes("255") ? "#1A1A1A" : "#FFFFFF",
+                  borderRadius: theme.borderRadius,
+                  boxShadow: ip.link ? "none" : `0 10px 40px ${theme.glowColor}40`,
+                  fontFamily: theme.fontFamily,
+                  letterSpacing: theme.letterSpacing,
+                  border: ip.link ? `2px solid ${theme.primary}40` : "none",
+                }}
+              >
+                {isInvestment ? "Request Investment Package" : "Get Started with SDK"}
+              </button>
+            )}
           </motion.div>
         </div>
       </div>

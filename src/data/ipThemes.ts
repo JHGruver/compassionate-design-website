@@ -1,3 +1,5 @@
+import { ips } from "./products";
+
 // ============================================
 // IP-SPECIFIC DESIGN THEMES
 // ============================================
@@ -351,8 +353,26 @@ export const ipThemes: Record<string, IPTheme> = {
 };
 
 // Get theme by IP ID
+// Lab projects get a theme generated from their accent color.
+const makeLabTheme = (color: string): IPTheme => ({
+  ...ipThemes.incharacter,
+  primary: color,
+  secondary: color,
+  accent: color,
+  background: "rgba(12, 12, 16, 0.96)",
+  text: "#F3F4F6",
+  gradient: `linear-gradient(135deg, ${color} 0%, ${color}99 100%)`,
+  fontFamily: "inherit",
+  glowColor: color,
+  patternOverlay: undefined,
+  specialEffect: "none",
+});
+
 export const getIPTheme = (id: string): IPTheme => {
-  return ipThemes[id] || ipThemes.incharacter; // Default fallback
+  if (ipThemes[id]) return ipThemes[id];
+  const lab = ips.find((ip) => ip.id === id && ip.category === "lab");
+  if (lab) return makeLabTheme(lab.color);
+  return ipThemes.incharacter; // Default fallback
 };
 
 // Get transition timing based on style - returns array format for Framer Motion

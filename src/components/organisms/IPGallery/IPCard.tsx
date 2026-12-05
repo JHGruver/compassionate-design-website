@@ -117,6 +117,7 @@ export function IPCard({ ip, onClick }: IPCardProps) {
     beta: { label: "Beta", color: "#A855F7" },
     alpha: { label: "Alpha", color: "#10B981" },
     "seeking-investment": { label: "Seeking Investment", color: "#FF006E" },
+    "in-development": { label: "In Development", color: "#38BDF8" },
     concept: { label: "Concept", color: "#F59E0B" },
   };
 
@@ -248,7 +249,7 @@ export function IPCard({ ip, onClick }: IPCardProps) {
           }}
           transition={{ duration: 0.3 }}
         >
-          {isInvestment ? "Invest" : "SDK"}
+          {ip.category === "lab" ? "Lab" : isInvestment ? "Invest" : "SDK"}
         </motion.div>
       </div>
 
@@ -291,7 +292,9 @@ export function IPCard({ ip, onClick }: IPCardProps) {
             color: isHovered ? theme.accent : (isInvestment ? "#FF006E" : "rgb(160, 160, 160)"),
           }}
         >
-          {isInvestment ? (
+          {ip.category === "lab" ? (
+            <span>{ip.investorData.targetAudience}</span>
+          ) : isInvestment ? (
             <span>{ip.investorData.fundingNeeded}</span>
           ) : (
             <span>{ip.investorData.marketSize.split(" ")[0]} Market</span>
