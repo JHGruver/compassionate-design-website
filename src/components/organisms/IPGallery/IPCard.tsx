@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { IP } from "@/data/products";
+import { IPHoverFx } from "./IPHoverFx";
 import { getIPTheme, getTransitionTiming, IPTheme } from "@/data/ipThemes";
 import { EASE_OUT } from "@/lib/motion";
 
@@ -178,6 +179,9 @@ export function IPCard({ ip, onClick }: IPCardProps) {
       <AnimatePresence>
         <SpecialEffects effect={theme.specialEffect} isHovered={isHovered} theme={theme} />
       </AnimatePresence>
+
+      {/* Bespoke hover effect for this IP */}
+      <IPHoverFx id={ip.id} isHovered={isHovered} />
 
       {/* Gradient accent line - top */}
       <motion.div

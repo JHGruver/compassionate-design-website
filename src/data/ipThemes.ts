@@ -74,7 +74,7 @@ export const ipThemes: Record<string, IPTheme> = {
     hoverScale: 1.02,
     hoverRotate: 0,
     transitionStyle: "smooth",
-    specialEffect: "spotlight",
+    specialEffect: "none",
   },
 
   // Proximus - Orbital & Tech
@@ -104,7 +104,7 @@ export const ipThemes: Record<string, IPTheme> = {
     hoverScale: 1.03,
     hoverRotate: 0.5,
     transitionStyle: "snappy",
-    specialEffect: "particles",
+    specialEffect: "none",
   },
 
   // Paper Beats Rock - Bold & Playful
@@ -164,7 +164,7 @@ export const ipThemes: Record<string, IPTheme> = {
     hoverScale: 1.01,
     hoverRotate: 0,
     transitionStyle: "smooth",
-    specialEffect: "vignette",
+    specialEffect: "none",
   },
 
   // RewarDING! - Achievement & Celebration
@@ -194,7 +194,7 @@ export const ipThemes: Record<string, IPTheme> = {
     hoverScale: 1.04,
     hoverRotate: 0,
     transitionStyle: "bouncy",
-    specialEffect: "particles",
+    specialEffect: "none",
   },
 
   // Space Surfing - Cosmic & Retro-Futuristic
@@ -224,7 +224,7 @@ export const ipThemes: Record<string, IPTheme> = {
     hoverScale: 1.03,
     hoverRotate: 0,
     transitionStyle: "snappy",
-    specialEffect: "scanlines",
+    specialEffect: "none",
   },
 
   // ============================================
@@ -258,7 +258,7 @@ export const ipThemes: Record<string, IPTheme> = {
     hoverScale: 1.02,
     hoverRotate: 0,
     transitionStyle: "smooth",
-    specialEffect: "vignette",
+    specialEffect: "none",
   },
 
   // Dignity - Gothic & Elegant
@@ -288,7 +288,7 @@ export const ipThemes: Record<string, IPTheme> = {
     hoverScale: 1.01,
     hoverRotate: 0,
     transitionStyle: "dramatic",
-    specialEffect: "vignette",
+    specialEffect: "none",
   },
 
   // Masquerade Online - Baroque & Mysterious
@@ -318,7 +318,7 @@ export const ipThemes: Record<string, IPTheme> = {
     hoverScale: 1.02,
     hoverRotate: 0,
     transitionStyle: "smooth",
-    specialEffect: "spotlight",
+    specialEffect: "none",
   },
 
   // Smash the Police State - Revolutionary & Bold
@@ -348,7 +348,326 @@ export const ipThemes: Record<string, IPTheme> = {
     hoverScale: 1.04,
     hoverRotate: -1,
     transitionStyle: "snappy",
-    specialEffect: "noise",
+    specialEffect: "none",
+  },
+
+  "stuffed-and-stitched": {
+    primary: "#C0392B",
+    secondary: "#8B4513",
+    accent: "#F5E6D3",
+    background: "rgba(38, 22, 16, 0.96)",
+    text: "#F5E6D3",
+    gradient: "linear-gradient(135deg, #C0392B 0%, #8B4513 55%, #F5E6D3 100%)",
+
+    fontFamily: "var(--font-bitter), Georgia, serif",
+    fontWeight: 700,
+    letterSpacing: "0.01em",
+    textTransform: "none",
+
+    borderStyle: "dashed",
+    borderWidth: "2px",
+    borderRadius: "14px",
+    glowColor: "#C0392B",
+    glowIntensity: 0.4,
+    backdropBlur: "6px",
+
+    patternOverlay: "repeating-linear-gradient(45deg, rgba(245, 230, 211, 0.05) 0 2px, transparent 2px 10px)",
+    textureOpacity: 0.25,
+
+    hoverScale: 1.03,
+    hoverRotate: 1.5,
+    transitionStyle: "bouncy",
+    specialEffect: "none",
+  },
+
+  "ninth-gate": {
+    primary: "#6D28D9",
+    secondary: "#2DD4BF",
+    accent: "#C4B5FD",
+    background: "rgba(12, 6, 26, 0.97)",
+    text: "#E9E1FF",
+    gradient: "linear-gradient(135deg, #6D28D9 0%, #2DD4BF 55%, #C4B5FD 100%)",
+
+    fontFamily: "var(--font-cinzel), serif",
+    fontWeight: 600,
+    letterSpacing: "0.12em",
+    textTransform: "uppercase",
+
+    borderStyle: "double",
+    borderWidth: "4px",
+    borderRadius: "2px",
+    glowColor: "#7C3AED",
+    glowIntensity: 0.7,
+    backdropBlur: "10px",
+
+    patternOverlay: "radial-gradient(circle at 50% 100%, rgba(109, 40, 217, 0.25) 0%, transparent 60%)",
+    textureOpacity: 0.3,
+
+    hoverScale: 1.02,
+    hoverRotate: 0,
+    transitionStyle: "dramatic",
+    specialEffect: "none",
+  },
+
+  "hold-the-signal": {
+    primary: "#38BDF8",
+    secondary: "#0EA5E9",
+    accent: "#E0F2FE",
+    background: "rgba(6, 14, 26, 0.97)",
+    text: "#E0F2FE",
+    gradient: "linear-gradient(135deg, #38BDF8 0%, #0EA5E9 55%, #E0F2FE 100%)",
+
+    fontFamily: "var(--font-orbitron), sans-serif",
+    fontWeight: 600,
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+
+    borderStyle: "solid",
+    borderWidth: "1px",
+    borderRadius: "4px",
+    glowColor: "#38BDF8",
+    glowIntensity: 0.6,
+    backdropBlur: "8px",
+
+    patternOverlay: "repeating-linear-gradient(0deg, rgba(56, 189, 248, 0.04) 0 1px, transparent 1px 22px)",
+    textureOpacity: 0.3,
+
+    hoverScale: 1.03,
+    hoverRotate: 0,
+    transitionStyle: "snappy",
+    specialEffect: "none",
+  },
+
+  "newer-dark-ages": {
+    primary: "#F472B6",
+    secondary: "#A78BFA",
+    accent: "#FDE68A",
+    background: "rgba(10, 8, 14, 0.97)",
+    text: "#F5E9F2",
+    gradient: "linear-gradient(135deg, #F472B6 0%, #A78BFA 55%, #FDE68A 100%)",
+
+    fontFamily: "var(--font-space-mono), monospace",
+    fontWeight: 700,
+    letterSpacing: "0.06em",
+    textTransform: "uppercase",
+
+    borderStyle: "solid",
+    borderWidth: "2px",
+    borderRadius: "0px",
+    glowColor: "#F472B6",
+    glowIntensity: 0.6,
+    backdropBlur: "6px",
+
+    patternOverlay: "repeating-linear-gradient(0deg, rgba(244, 114, 182, 0.05) 0 2px, transparent 2px 4px)",
+    textureOpacity: 0.3,
+
+    hoverScale: 1.02,
+    hoverRotate: -0.5,
+    transitionStyle: "snappy",
+    specialEffect: "none",
+  },
+
+  "fermi-chronicles": {
+    primary: "#F59E0B",
+    secondary: "#EF4444",
+    accent: "#FDE68A",
+    background: "rgba(14, 14, 24, 0.97)",
+    text: "#FFF4DC",
+    gradient: "linear-gradient(135deg, #F59E0B 0%, #EF4444 55%, #FDE68A 100%)",
+
+    fontFamily: "var(--font-playfair), Georgia, serif",
+    fontWeight: 600,
+    letterSpacing: "0.01em",
+    textTransform: "none",
+
+    borderStyle: "solid",
+    borderWidth: "1px",
+    borderRadius: "12px",
+    glowColor: "#F59E0B",
+    glowIntensity: 0.45,
+    backdropBlur: "8px",
+
+    patternOverlay: "linear-gradient(135deg, rgba(245, 158, 11, 0.10) 0%, transparent 55%)",
+    textureOpacity: 0.3,
+
+    hoverScale: 1.02,
+    hoverRotate: 0,
+    transitionStyle: "smooth",
+    specialEffect: "none",
+  },
+
+  "rift-pirates": {
+    primary: "#A855F7",
+    secondary: "#22D3EE",
+    accent: "#F472B6",
+    background: "rgba(14, 8, 30, 0.97)",
+    text: "#F1E8FF",
+    gradient: "linear-gradient(135deg, #A855F7 0%, #22D3EE 55%, #F472B6 100%)",
+
+    fontFamily: "var(--font-orbitron), sans-serif",
+    fontWeight: 700,
+    letterSpacing: "0.1em",
+    textTransform: "uppercase",
+
+    borderStyle: "solid",
+    borderWidth: "2px",
+    borderRadius: "6px",
+    glowColor: "#A855F7",
+    glowIntensity: 0.8,
+    backdropBlur: "8px",
+
+    patternOverlay: "linear-gradient(0deg, rgba(168, 85, 247, 0.18) 0%, transparent 40%)",
+    textureOpacity: 0.3,
+
+    hoverScale: 1.04,
+    hoverRotate: -0.6,
+    transitionStyle: "snappy",
+    specialEffect: "none",
+  },
+
+  "space-fox": {
+    primary: "#22D3EE",
+    secondary: "#F43F5E",
+    accent: "#FDE047",
+    background: "rgba(5, 8, 28, 0.97)",
+    text: "#CFFAFE",
+    gradient: "linear-gradient(135deg, #22D3EE 0%, #F43F5E 55%, #FDE047 100%)",
+
+    fontFamily: "'Courier New', monospace",
+    fontWeight: 700,
+    letterSpacing: "0.12em",
+    textTransform: "uppercase",
+
+    borderStyle: "solid",
+    borderWidth: "2px",
+    borderRadius: "2px",
+    glowColor: "#22D3EE",
+    glowIntensity: 0.9,
+    backdropBlur: "4px",
+
+    patternOverlay: "radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.12) 0%, transparent 45%)",
+    textureOpacity: 0.3,
+
+    hoverScale: 1.04,
+    hoverRotate: 0,
+    transitionStyle: "snappy",
+    specialEffect: "none",
+  },
+
+  "summoners-workshop": {
+    primary: "#FACC15",
+    secondary: "#EF4444",
+    accent: "#0EA5E9",
+    background: "rgba(255, 255, 255, 0.97)",
+    text: "#111111",
+    gradient: "linear-gradient(135deg, #FACC15 0%, #EF4444 55%, #0EA5E9 100%)",
+
+    fontFamily: "var(--font-bangers), 'Comic Sans MS', cursive",
+    fontWeight: 400,
+    letterSpacing: "0.04em",
+    textTransform: "uppercase",
+
+    borderStyle: "solid",
+    borderWidth: "4px",
+    borderRadius: "4px",
+    glowColor: "#FACC15",
+    glowIntensity: 0.5,
+    backdropBlur: "0px",
+
+    patternOverlay: "radial-gradient(circle, rgba(0, 0, 0, 0.12) 1.2px, transparent 1.4px)",
+    textureOpacity: 0.5,
+
+    hoverScale: 1.03,
+    hoverRotate: 1,
+    transitionStyle: "bouncy",
+    specialEffect: "none",
+  },
+
+  "hack-or-nah": {
+    primary: "#DC2626",
+    secondary: "#111111",
+    accent: "#F5F0E6",
+    background: "rgba(245, 240, 230, 0.97)",
+    text: "#141414",
+    gradient: "linear-gradient(135deg, #DC2626 0%, #111111 55%, #F5F0E6 100%)",
+
+    fontFamily: "var(--font-anton), Impact, sans-serif",
+    fontWeight: 400,
+    letterSpacing: "0.03em",
+    textTransform: "uppercase",
+
+    borderStyle: "solid",
+    borderWidth: "3px",
+    borderRadius: "10px",
+    glowColor: "#DC2626",
+    glowIntensity: 0.35,
+    backdropBlur: "0px",
+
+    patternOverlay: "linear-gradient(0deg, rgba(20, 20, 20, 0.05) 0 100%)",
+    textureOpacity: 0.2,
+
+    hoverScale: 1.03,
+    hoverRotate: 1.2,
+    transitionStyle: "bouncy",
+    specialEffect: "none",
+  },
+
+  "gurth-trilogy": {
+    primary: "#6366F1",
+    secondary: "#38BDF8",
+    accent: "#C7D2FE",
+    background: "rgba(8, 10, 26, 0.97)",
+    text: "#E0E7FF",
+    gradient: "linear-gradient(135deg, #6366F1 0%, #38BDF8 55%, #C7D2FE 100%)",
+
+    fontFamily: "var(--font-cormorant), Georgia, serif",
+    fontWeight: 700,
+    letterSpacing: "0.03em",
+    textTransform: "none",
+
+    borderStyle: "solid",
+    borderWidth: "1px",
+    borderRadius: "6px",
+    glowColor: "#6366F1",
+    glowIntensity: 0.55,
+    backdropBlur: "10px",
+
+    patternOverlay: "linear-gradient(180deg, rgba(99, 102, 241, 0.14) 0%, transparent 50%)",
+    textureOpacity: 0.3,
+
+    hoverScale: 1.02,
+    hoverRotate: 0,
+    transitionStyle: "dramatic",
+    specialEffect: "none",
+  },
+
+  "plotbound": {
+    primary: "#D4A25A",
+    secondary: "#F5E6D3",
+    accent: "#B45309",
+    background: "rgba(26, 18, 12, 0.97)",
+    text: "#F5E6D3",
+    gradient: "linear-gradient(135deg, #D4A25A 0%, #F5E6D3 55%, #B45309 100%)",
+
+    fontFamily: "var(--font-bitter), Georgia, serif",
+    fontWeight: 600,
+    letterSpacing: "0.02em",
+    textTransform: "none",
+
+    borderStyle: "dashed",
+    borderWidth: "1px",
+    borderRadius: "10px",
+    glowColor: "#D4A25A",
+    glowIntensity: 0.4,
+    backdropBlur: "6px",
+
+    patternOverlay: "repeating-linear-gradient(0deg, rgba(212, 162, 90, 0.07) 0 1px, transparent 1px 26px)",
+    textureOpacity: 0.3,
+
+    hoverScale: 1.02,
+    hoverRotate: 0,
+    transitionStyle: "smooth",
+    specialEffect: "none",
   },
 };
 
