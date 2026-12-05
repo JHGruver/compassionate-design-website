@@ -2,7 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async headers() {
+    const priv = [
+      { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+      { key: "Cache-Control", value: "no-store, max-age=0" },
+      { key: "Referrer-Policy", value: "no-referrer" },
+    ];
     return [
+      { source: "/andchill", headers: priv },
+      { source: "/andchill/:path*", headers: priv },
       {
         source: "/admin/:path*",
         headers: [

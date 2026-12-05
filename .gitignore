@@ -42,3 +42,6 @@ next-env.d.ts
 
 # private admin planning data (plaintext). Only the encrypted copy is committed.
 admin-private/
+
+# &chill private plaintext (prototype source + plan). Only the encrypted bundle is committed.
+andchill-private/
