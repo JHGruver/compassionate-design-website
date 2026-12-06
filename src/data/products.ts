@@ -142,6 +142,7 @@ export const ips: IP[] = [
     orbitRadius: 1.6,
     orbitSpeed: 0.75,
     color: "#FF006E",
+    link: "/andchill",
     investorData: {
       marketSize: "$8.5B Social Streaming Market",
       targetAudience: "Streaming platforms, Social apps, Dating apps",

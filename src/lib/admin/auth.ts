@@ -16,7 +16,6 @@ export interface Realm {
   dataFile: string; // encrypted JSON under src/data
 }
 export const ADMIN_REALM: Realm = { env: "ADMIN_PASSWORD", cookie: "cd_admin", path: "/admin", dataFile: "admin-data.enc.json" };
-export const ANDCHILL_REALM: Realm = { env: "ANDCHILL_PASSWORD", cookie: "cd_andchill", path: "/partners", dataFile: "andchill-data.enc.json" };
 
 /** The password lives only in the server environment. If it is missing, the realm is locked for everyone. */
 export const realmPassword = (r: Realm) => {

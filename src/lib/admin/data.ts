@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { decryptJson, type EncryptedBlob } from "./crypto";
-import { ADMIN_REALM, ANDCHILL_REALM, realmPassword, type Realm } from "./auth";
+import { ADMIN_REALM, realmPassword, type Realm } from "./auth";
 
 export interface AdminAction { id: string; text: string; effort: "S" | "M" | "L"; who: "you" | "claude" | "external" }
 export interface ProjectPlan {
@@ -31,13 +31,6 @@ export interface AdminData {
   portfolio?: PortfolioPlan;
 }
 
-export interface PartnerPlan {
-  title: string; tagline: string; updated: string; status: string;
-  sections: { heading: string; body?: string; bullets?: string[] }[];
-  phases: { name: string; goal: string; items: string[] }[];
-  decisions: string[];
-}
-
 function load<T>(r: Realm): T | null {
   const pw = realmPassword(r);
   if (!pw) return null;
@@ -49,4 +42,3 @@ function load<T>(r: Realm): T | null {
   }
 }
 export const loadAdminData = () => load<AdminData>(ADMIN_REALM);
-export const loadPartnerPlan = () => load<PartnerPlan>(ANDCHILL_REALM);

@@ -1,14 +1,11 @@
 #!/usr/bin/env node
 /**
  * Encrypts the gitignored plaintext in admin-private/ into files that are safe to commit,
- * even to a public repo. Each area has its OWN password:
+ * even to a public repo (owner area only; /andchill has its own script, scripts/andchill-encrypt.mjs):
  *
  *   admin-private/projects.json        -> src/data/admin-data.enc.json     (ADMIN_PASSWORD)
- *   admin-private/andchill-plan.json   -> src/data/andchill-data.enc.json  (ANDCHILL_PASSWORD)
  *
- *   node scripts/admin-encrypt.mjs            # both
- *   node scripts/admin-encrypt.mjs admin      # only the owner area
- *   node scripts/admin-encrypt.mjs andchill   # only the partner area
+ *   node scripts/admin-encrypt.mjs
  *
  * Passwords come from .env.local (or the environment). The same values must be set in your hosting
  * environment. If you change a password, re-run this script and commit the new file.
@@ -28,12 +25,9 @@ if (fs.existsSync(envFile)) {
 }
 const TARGETS = {
   admin: { env: "ADMIN_PASSWORD", src: "admin-private/projects.json", out: "src/data/admin-data.enc.json" },
-  andchill: { env: "ANDCHILL_PASSWORD", src: "admin-private/andchill-plan.json", out: "src/data/andchill-data.enc.json" },
 };
-const which = process.argv[2];
-const names = which ? [which] : Object.keys(TARGETS);
-if (names.some((n) => !TARGETS[n])) { console.error("Unknown target. Use: admin | andchill"); process.exit(1); }
-if (!which && process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD === process.env.ANDCHILL_PASSWORD) {
+const names = Object.keys(TARGETS);
+if (process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD === process.env.ANDCHILL_PASSWORD) {
   console.error("ADMIN_PASSWORD and ANDCHILL_PASSWORD must be different."); process.exit(1);
 }
 for (const n of names) {

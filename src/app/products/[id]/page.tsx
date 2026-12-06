@@ -487,7 +487,7 @@ export default function ProductPage() {
                   textDecoration: "none",
                 }}
               >
-                Explore {ip.title}
+                {ip.link.startsWith("/") ? `Open the ${ip.title} preview` : `Explore ${ip.title}`}
               </a>
             )}
             {!isLab && (

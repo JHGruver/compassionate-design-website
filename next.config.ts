@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
       { key: "X-Frame-Options", value: "DENY" },
       { key: "Referrer-Policy", value: "no-referrer" },
     ];
-    return ["/admin", "/admin/:path*", "/partners/:path*", "/andchill", "/andchill/:path*"].map((source) => ({ source, headers: priv }));
+    return ["/admin", "/admin/:path*", "/andchill", "/andchill/:path*"].map((source) => ({ source, headers: priv }));
   },
   images: {
     formats: ["image/avif", "image/webp"],
