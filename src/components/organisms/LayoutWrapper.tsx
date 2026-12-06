@@ -10,7 +10,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   // Hide header/footer on product detail pages
-  const isProductPage = pathname?.startsWith("/products/") || pathname?.startsWith("/admin") || pathname?.startsWith("/partners");
+  const isProductPage = pathname?.startsWith("/products/") || pathname?.startsWith("/admin") || pathname?.startsWith("/partners") || pathname?.startsWith("/andchill");
 
   // Only show loading animation and progress bar on home page
   const isHomePage = pathname === "/";
