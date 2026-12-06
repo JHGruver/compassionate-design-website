@@ -46,6 +46,17 @@ html = html.replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, rel) => {
   if (c === null) { missing.push(rel); return ""; }
   return `<script>${safe(c)}</script>`;
 });
+// images: rewrite relative img/ paths to the authenticated image route and bundle the files
+html = html.replace(/(["'(])img\//g, "$1/andchill/img/");
+const imgDir = path.join(proto, "img");
+const MIME = { svg: "image/svg+xml", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
+const images = {};
+if (fs.existsSync(imgDir)) {
+  for (const f of fs.readdirSync(imgDir)) {
+    const ext = f.split(".").pop().toLowerCase();
+    if (MIME[ext]) images[f] = { type: MIME[ext], b64: fs.readFileSync(path.join(imgDir, f)).toString("base64") };
+  }
+}
 const banner = `<div style="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#111;color:#fff;font:13px system-ui;padding:6px 12px;text-align:center;opacity:.92">&amp;chill clickable prototype &middot; demo data only &middot; sign-in accepts any email and password &middot; <a href="/andchill" style="color:#9cf">back to portal</a></div>`;
 html = html.replace("</body>", `${banner}</body>`);
 
@@ -65,12 +76,12 @@ for (const raw of fs.readFileSync(path.join(src, "plan.md"), "utf8").split("\n")
 if (inList) out.push("</ul>");
 const planHtml = out.join("\n");
 
-const plain = JSON.stringify({ builtOn: new Date().toISOString().slice(0, 10), prototypeHtml: html, planHtml });
+const plain = JSON.stringify({ builtOn: new Date().toISOString().slice(0, 10), prototypeHtml: html, planHtml, images });
 const salt = randomBytes(16), iv = randomBytes(12);
 const key = scryptSync(password, salt, 32, { N: 1 << 16, r: 8, p: 1, maxmem: 160 * 1024 * 1024 });
 const c = createCipheriv("aes-256-gcm", key, iv);
 const ct = Buffer.concat([c.update(plain, "utf8"), c.final()]);
 const blob = { v: 1, salt: salt.toString("base64"), iv: iv.toString("base64"), tag: c.getAuthTag().toString("base64"), ct: ct.toString("base64") };
 fs.writeFileSync(path.join(root, "src/data/andchill.enc.json"), JSON.stringify(blob) + "\n");
-console.log(`Wrote src/data/andchill.enc.json (${blob.ct.length} chars of ciphertext).`);
+console.log(`Wrote src/data/andchill.enc.json (${blob.ct.length} chars of ciphertext, ${Object.keys(images).length} images).`);
 if (missing.length) console.log("Note: prototype references scripts that do not exist and were skipped:", missing.join(", "));
