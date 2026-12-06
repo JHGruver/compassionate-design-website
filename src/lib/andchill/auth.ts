@@ -43,7 +43,10 @@ export const credentialsMatch = (user: string, pass: string) => {
   return a && b;
 };
 
-export interface AndChillBundle { builtOn: string; prototypeHtml: string; planHtml: string }
+export interface AndChillBundle {
+  builtOn: string; prototypeHtml: string; planHtml: string;
+  images?: Record<string, { type: string; b64: string }>;
+}
 
 export function loadBundle(): AndChillBundle | null {
   const c = creds();
