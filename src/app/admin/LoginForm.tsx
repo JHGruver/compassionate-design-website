@@ -1,16 +1,16 @@
 "use client";
 
 import { useActionState } from "react";
-import { login } from "./actions";
+type LoginAction = (prev: { error?: string } | undefined, fd: FormData) => Promise<{ error?: string } | undefined>;
 
-export function LoginForm() {
+export function LoginForm({ login, title = "Private", hint = "Enter the admin password to continue." }: { login: LoginAction; title?: string; hint?: string }) {
   const [state, action, pending] = useActionState(login, undefined);
   return (
     <main className="min-h-screen flex items-center justify-center px-4">
       <form action={action} className="neo w-full max-w-sm p-6 sm:p-8 space-y-5" autoComplete="off">
         <div>
-          <h1 className="text-2xl font-bold">Private</h1>
-          <p className="text-sm text-foreground-muted mt-1">Enter the admin password to continue.</p>
+          <h1 className="text-2xl font-bold">{title}</h1>
+          <p className="text-sm text-foreground-muted mt-1">{hint}</p>
         </div>
         <input
           name="password"

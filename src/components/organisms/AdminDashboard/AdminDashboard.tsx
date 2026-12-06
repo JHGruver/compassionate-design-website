@@ -82,6 +82,29 @@ export function AdminDashboard({ data, logoutAction }: { data: AdminData; logout
         </div>
       </section>
 
+      {data.portfolio && (
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold">Business plan: all projects</h2>
+          <div className="neo p-5 text-sm space-y-2">
+            <p>{data.portfolio.thesis}</p>
+            <p className="text-xs text-foreground-muted">{data.portfolio.note}</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {data.portfolio.phases.map((ph) => (
+              <div key={ph.name} className="neo p-4 space-y-2 text-sm">
+                <h3 className="font-semibold">{ph.name}</h3>
+                <p>{ph.goal}</p>
+                <ul className="list-disc pl-5 space-y-1 text-foreground-muted">{ph.items.map((i) => <li key={i}>{i}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="neo p-4 text-sm space-y-2"><h3 className="font-semibold">Money rules</h3><ul className="list-disc pl-5 space-y-1 text-foreground-muted">{data.portfolio.moneyRules.map((r) => <li key={r}>{r}</li>)}</ul></div>
+            <div className="neo p-4 text-sm space-y-2"><h3 className="font-semibold">Decisions open</h3><ul className="list-disc pl-5 space-y-1 text-foreground-muted">{data.portfolio.openDecisions.map((r) => <li key={r}>{r}</li>)}</ul></div>
+          </div>
+        </section>
+      )}
+
       <section className="neo p-5 space-y-2">
         <h2 className="text-lg font-semibold">Rules to stay finished</h2>
         <ul className="list-disc pl-5 space-y-1 text-sm text-foreground-muted">
@@ -124,6 +147,17 @@ export function AdminDashboard({ data, logoutAction }: { data: AdminData; logout
                     <p className="neo-inset p-3 text-accent-magenta">No project folder was found, so this is based on the public site only. Verify before spending time.</p>
                   )}
                   <div><h3 className="font-semibold mb-1">Current state</h3><p className="text-foreground-muted">{p.stage}</p>{p.readinessNote && <p className="text-xs text-foreground-muted mt-1">{p.readinessNote}</p>}</div>
+                  {p.plan && (
+                    <div className="neo-inset p-4 space-y-2">
+                      <h3 className="font-semibold">Business plan</h3>
+                      <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-[8rem_1fr]">
+                        {([["Customer", p.plan.customer], ["Offer", p.plan.offer], ["Pricing", p.plan.pricing], ["How to reach them", p.plan.channel], ["Costs", p.plan.costs], ["Success looks like", p.plan.metric]] as [string, string][]).map(([k, v]) => (
+                          <div key={k} className="contents"><dt className="text-foreground-muted">{k}</dt><dd>{v}</dd></div>
+                        ))}
+                      </dl>
+                      <div><div className="text-foreground-muted">Next 30 days</div><ol className="list-decimal pl-5 space-y-1">{p.plan.next30.map((n) => <li key={n}>{n}</li>)}</ol></div>
+                    </div>
+                  )}
                   <div><h3 className="font-semibold mb-1">Finish line</h3><p>{p.finishLine}</p></div>
                   <div><h3 className="font-semibold mb-1">What is blocking it</h3><ul className="list-disc pl-5 space-y-1 text-foreground-muted">{p.blockers.map((b) => <li key={b}>{b}</li>)}</ul></div>
                   <div>

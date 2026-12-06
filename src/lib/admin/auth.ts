@@ -2,40 +2,51 @@
 import { cookies } from "next/headers";
 import { safeEqual, signSession, verifySession } from "./crypto";
 
-export const COOKIE = "cd_admin";
 export const SESSION_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
-/** The password lives only in the server environment. If it is missing, admin is locked for everyone. */
-export const adminPassword = () => {
-  const p = process.env.ADMIN_PASSWORD;
+/**
+ * Each realm has its OWN password, cookie, and encrypted data file. Knowing one
+ * password gives no access to the other, and a cookie for one cannot be replayed on the other
+ * because it is signed with that realm's password.
+ */
+export interface Realm {
+  env: string;      // environment variable holding the password
+  cookie: string;
+  path: string;     // cookie is only sent to this path
+  dataFile: string; // encrypted JSON under src/data
+}
+export const ADMIN_REALM: Realm = { env: "ADMIN_PASSWORD", cookie: "cd_admin", path: "/admin", dataFile: "admin-data.enc.json" };
+export const ANDCHILL_REALM: Realm = { env: "ANDCHILL_PASSWORD", cookie: "cd_andchill", path: "/partners", dataFile: "andchill-data.enc.json" };
+
+/** The password lives only in the server environment. If it is missing, the realm is locked for everyone. */
+export const realmPassword = (r: Realm) => {
+  const p = process.env[r.env];
   return p && p.length >= 12 ? p : null;
 };
 
-export async function isAuthed(): Promise<boolean> {
-  const pw = adminPassword();
+export async function isAuthed(r: Realm): Promise<boolean> {
+  const pw = realmPassword(r);
   if (!pw) return false;
-  const jar = await cookies();
-  return verifySession(jar.get(COOKIE)?.value, pw);
+  return verifySession((await cookies()).get(r.cookie)?.value, pw);
 }
 
-export async function startSession() {
-  const pw = adminPassword();
+export async function startSession(r: Realm) {
+  const pw = realmPassword(r);
   if (!pw) return;
-  const jar = await cookies();
-  jar.set(COOKIE, signSession(pw, SESSION_MS), {
+  (await cookies()).set(r.cookie, signSession(pw, SESSION_MS), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
-    path: "/admin",
+    path: r.path,
     maxAge: SESSION_MS / 1000,
   });
 }
 
-export async function endSession() {
-  (await cookies()).delete({ name: COOKIE, path: "/admin" });
+export async function endSession(r: Realm) {
+  (await cookies()).delete({ name: r.cookie, path: r.path });
 }
 
-export const passwordMatches = (candidate: string) => {
-  const pw = adminPassword();
+export const passwordMatches = (r: Realm, candidate: string) => {
+  const pw = realmPassword(r);
   return !!pw && safeEqual(candidate, pw);
 };

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { isAuthed, adminPassword } from "@/lib/admin/auth";
+import { ADMIN_REALM, isAuthed, realmPassword } from "@/lib/admin/auth";
 import { loadAdminData } from "@/lib/admin/data";
 import { LoginForm } from "./LoginForm";
-import { logout } from "./actions";
+import { login, logout } from "./actions";
 import { AdminDashboard } from "@/components/organisms/AdminDashboard";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPage() {
-  if (!adminPassword()) {
+  if (!realmPassword(ADMIN_REALM)) {
     return (
       <main className="min-h-screen flex items-center justify-center px-4">
         <div className="neo p-8 max-w-md text-center">
@@ -24,7 +24,7 @@ export default async function AdminPage() {
       </main>
     );
   }
-  if (!(await isAuthed())) return <LoginForm />;
+  if (!(await isAuthed(ADMIN_REALM))) return <LoginForm login={login} />;
 
   const data = loadAdminData();
   if (!data) {
