@@ -57,7 +57,7 @@ if (fs.existsSync(imgDir)) {
     if (MIME[ext]) images[f] = { type: MIME[ext], b64: fs.readFileSync(path.join(imgDir, f)).toString("base64") };
   }
 }
-const banner = `<div style="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#111;color:#fff;font:13px system-ui;padding:6px 12px;text-align:center;opacity:.92">&amp;chill clickable prototype &middot; demo data only &middot; sign-in accepts any email and password &middot; <a href="/andchill" style="color:#9cf">back to portal</a></div>`;
+const banner = `<div style="background:#0b0b14;color:#c9c9d6;font:12px system-ui;padding:8px 12px calc(8px + 90px);text-align:center">&amp;chill clickable prototype &middot; demo data only &middot; sign-in accepts any email and password &middot; <a href="/andchill" style="color:#9cf">back to portal</a></div>`;
 html = html.replace("</body>", `${banner}</body>`);
 
 // ---- plan markdown -> HTML (headings, paragraphs, bullets, bold only)
