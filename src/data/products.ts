@@ -459,6 +459,7 @@ export const ips: IP[] = [
     orbitRadius: 3.25,
     orbitSpeed: 0.27,
     color: "#A855F7",
+    link: "https://riftpiratesgg.compassionate-design.com/",
     investorData: labInfo("League of Legends players and viewers"),
     features: ["Bot Lab pairing database", "Neon arcade design system", "Weekly no-code updates"],
     gallery: [
