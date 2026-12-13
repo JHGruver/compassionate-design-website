@@ -11,7 +11,7 @@ import { EASE_OUT, EASE_SOFT, SPRING } from "@/lib/motion";
 
 const navLinks = [
   { href: "/#services", label: "Services" },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/labs", label: "Labs" },
   { href: "/#contact", label: "Contact" },
 ];

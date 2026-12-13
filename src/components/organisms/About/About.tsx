@@ -62,6 +62,10 @@ export function About() {
           </motion.div>
         </div>
 
+        <p className="text-center -mt-12 mb-20">
+          <a href="/about" className="neo-pill inline-block px-6 py-3 font-semibold text-accent-cyan">More about Jacob</a>
+        </p>
+
         {/* Team Section */}
         <div className="mb-16">
           <AnimatedContainer animation="fadeInUp" className="text-center mb-12">

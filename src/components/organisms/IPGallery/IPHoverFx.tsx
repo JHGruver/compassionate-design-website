@@ -2,7 +2,7 @@
 
 /**
  * One hover effect per IP, each drawn from that IP's own world.
- * Effects live over the card's image area (h-48) so text stays readable.
+ * Effects live over the card's image area (h-28) so text stays readable.
  * They only mount while the card is hovered with a mouse, and are skipped
  * entirely when the visitor prefers reduced motion.
  */
@@ -20,7 +20,7 @@ const DELAYS = [0, 0.35, 0.7, 0.15, 0.55, 0.9, 0.25];
 function Layer({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <motion.div
-      className={`absolute top-0 left-0 right-0 h-48 overflow-hidden pointer-events-none z-20 ${className}`}
+      className={`absolute top-0 left-0 right-0 h-28 overflow-hidden pointer-events-none z-20 ${className}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.35 } }}
       exit={{ opacity: 0, transition: { duration: 0.2 } }}

@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { IP } from "@/data/products";
 import { IPHoverFx } from "./IPHoverFx";
 import { getIPTheme, getTransitionTiming, IPTheme } from "@/data/ipThemes";
-import { EASE_OUT } from "@/lib/motion";
 
 interface IPCardProps {
   ip: IP;
@@ -124,7 +123,6 @@ export function IPCard({ ip, onClick }: IPCardProps) {
   };
 
   const status = statusConfig[ip.status] || statusConfig.concept;
-  const isInvestment = ip.category === "investment";
 
   // Calculate dynamic styles based on hover state
   const cardStyles = useMemo(() => {
@@ -132,34 +130,30 @@ export function IPCard({ ip, onClick }: IPCardProps) {
       return {
         background: "var(--neo-surface)",
         border: "1px solid rgba(255, 255, 255, 0.03)",
-        borderRadius: "20px",
-        boxShadow: "var(--neo-raised)",
+        borderRadius: "14px",
+        boxShadow: "var(--neo-raised-sm)",
       };
     }
-
     return {
       background: theme.background,
-      border: `${theme.borderWidth} ${theme.borderStyle} ${theme.primary}`,
+      border: `1px ${theme.borderStyle} ${theme.primary}`,
       borderRadius: theme.borderRadius,
-      boxShadow: `0 20px 60px ${theme.glowColor}${Math.round(theme.glowIntensity * 60).toString(16).padStart(2, '0')}`,
+      boxShadow: `0 12px 36px ${theme.glowColor}${Math.round(theme.glowIntensity * 60).toString(16).padStart(2, "0")}`,
     };
   }, [isHovered, theme]);
 
   return (
     <motion.article
-      className="group relative overflow-hidden cursor-pointer"
+      className="group relative overflow-hidden cursor-pointer h-full"
       style={cardStyles}
       onPointerEnter={(e) => e.pointerType === "mouse" && setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
       onClick={onClick}
       animate={{
-        scale: isHovered ? theme.hoverScale : 1,
-        rotate: isHovered ? theme.hoverRotate : 0,
+        scale: isHovered ? Math.min(theme.hoverScale, 1.04) : 1,
+        rotate: isHovered ? theme.hoverRotate / 2 : 0,
       }}
-      transition={{
-        duration: 0.4,
-        ease: transitionTiming,
-      }}
+      transition={{ duration: 0.35, ease: transitionTiming }}
     >
       {/* Pattern overlay */}
       <AnimatePresence>
@@ -183,206 +177,44 @@ export function IPCard({ ip, onClick }: IPCardProps) {
       {/* Bespoke hover effect for this IP */}
       <IPHoverFx id={ip.id} isHovered={isHovered} />
 
-      {/* Gradient accent line - top */}
-      <motion.div
-        className="absolute top-0 left-0 right-0 h-[2px] z-30"
-        initial={{ scaleX: 0 }}
-        animate={{
-          scaleX: isHovered ? 1 : 0,
-          background: theme.gradient,
-        }}
-        transition={{ duration: 0.4, ease: transitionTiming }}
-      />
-
-      {/* Image Section */}
-      <div className="relative h-48 overflow-hidden">
+      {/* Image */}
+      <div className="relative h-28 overflow-hidden">
         <Image
           src={ip.image}
           alt={ip.title}
           fill
           className="object-cover transition-transform duration-500"
-          style={{
-            transform: isHovered ? `scale(1.08)` : "scale(1)",
-            filter: isHovered ? `saturate(1.2)` : "saturate(1)",
-          }}
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          style={{ transform: isHovered ? "scale(1.08)" : "scale(1)" }}
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
         />
-
-        {/* Gradient overlay - transitions to IP theme colors */}
-        <motion.div
+        <div
           className="absolute inset-0"
-          animate={{
-            background: isHovered
-              ? `linear-gradient(to top, ${theme.background} 0%, ${theme.background}99 30%, transparent 100%)`
-              : "linear-gradient(to top, rgb(10, 10, 15) 0%, rgba(10, 10, 15, 0.4) 50%, transparent 100%)",
-          }}
-          transition={{ duration: 0.4 }}
+          style={{ background: "linear-gradient(to top, var(--neo-surface) 0%, transparent 70%)" }}
         />
-
-        {/* Status Badge - transforms to IP style */}
-        <motion.div
-          className="absolute top-4 right-4 px-3 py-1.5 text-xs font-bold tracking-wider backdrop-blur-sm z-20"
-          animate={{
-            backgroundColor: isHovered ? `${theme.primary}30` : `${status.color}20`,
-            color: isHovered ? theme.text : status.color,
-            borderColor: isHovered ? theme.primary : `${status.color}50`,
-            borderRadius: isHovered ? theme.borderRadius : "9999px",
-            letterSpacing: isHovered ? theme.letterSpacing : "0.05em",
-            textTransform: isHovered ? (theme.textTransform || "uppercase") : "uppercase",
-          }}
-          style={{
-            border: "1px solid",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          {status.label}
-        </motion.div>
-
-        {/* Category indicator - transforms to IP style */}
-        <motion.div
-          className="absolute top-4 left-4 px-2 py-1 text-[10px] font-mono tracking-widest backdrop-blur-sm z-20"
-          animate={{
-            backgroundColor: isHovered
-              ? `${theme.secondary}25`
-              : isInvestment ? "rgba(255, 0, 110, 0.15)" : "rgba(0, 245, 255, 0.15)",
-            color: isHovered ? theme.accent : (isInvestment ? "#FF006E" : "#00F5FF"),
-            borderColor: isHovered ? theme.secondary : (isInvestment ? "rgba(255, 0, 110, 0.3)" : "rgba(0, 245, 255, 0.3)"),
-            borderRadius: isHovered ? theme.borderRadius : "4px",
-          }}
-          style={{
-            border: "1px solid",
-            textTransform: "uppercase",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          {ip.category === "lab" ? "Lab" : isInvestment ? "Invest" : "SDK"}
-        </motion.div>
       </div>
 
-      {/* Content Section */}
-      <motion.div
-        className="p-5 relative z-10"
-        animate={{
-          backgroundColor: isHovered ? "transparent" : "transparent",
-        }}
-      >
-        {/* Title - transforms to IP typography */}
-        <motion.h3
-          className="text-xl mb-1 transition-all duration-300"
-          animate={{
-            color: isHovered ? theme.text : "rgb(245, 245, 245)",
-            fontWeight: isHovered ? theme.fontWeight : 700,
-            letterSpacing: isHovered ? theme.letterSpacing : "0",
-          }}
+      {/* Text */}
+      <div className="relative z-10 px-3.5 pb-3.5 pt-2.5">
+        <h3
+          className="text-sm font-semibold leading-tight truncate transition-colors duration-300"
           style={{
+            color: isHovered ? theme.text : "rgb(245, 245, 245)",
             fontFamily: isHovered ? theme.fontFamily : "inherit",
           }}
         >
           {ip.title}
-        </motion.h3>
-
-        {/* Tagline */}
-        <motion.p
-          className="text-sm mb-4 line-clamp-2"
-          animate={{
-            color: isHovered ? `${theme.text}CC` : "rgb(160, 160, 160)",
-          }}
+        </h3>
+        <p
+          className="text-xs mt-0.5 line-clamp-1 transition-colors duration-300"
+          style={{ color: isHovered ? `${theme.text}CC` : "rgb(150, 150, 160)" }}
         >
           {ip.tagline}
-        </motion.p>
-
-        {/* Key Metric */}
-        <motion.div
-          className="text-xs"
-          animate={{
-            color: isHovered ? theme.accent : (isInvestment ? "#FF006E" : "rgb(160, 160, 160)"),
-          }}
-        >
-          {ip.category === "lab" ? (
-            <span>{ip.investorData.targetAudience}</span>
-          ) : isInvestment ? (
-            <span>{ip.investorData.fundingNeeded}</span>
-          ) : (
-            <span>{ip.investorData.marketSize.split(" ")[0]} Market</span>
-          )}
-        </motion.div>
-
-        {/* Hover Reveal Section */}
-        <motion.div
-          className="overflow-hidden"
-          initial={{ height: 0, opacity: 0 }}
-          animate={{
-            height: isHovered ? "auto" : 0,
-            opacity: isHovered ? 1 : 0,
-          }}
-          transition={{ duration: 0.25, ease: EASE_OUT }}
-        >
-          <motion.div
-            className="pt-4 mt-4"
-            style={{
-              borderTop: isHovered ? `1px solid ${theme.primary}40` : "1px solid rgba(255,255,255,0.1)",
-            }}
-          >
-            {/* Features */}
-            {ip.features && ip.features.length > 0 && (
-              <ul className="space-y-1.5 mb-4">
-                {ip.features.slice(0, 3).map((feature, i) => (
-                  <motion.li
-                    key={i}
-                    className="flex items-center gap-2 text-xs"
-                    initial={{ x: -10, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: i * 0.1 }}
-                    style={{ color: `${theme.text}BB` }}
-                  >
-                    <span
-                      className="w-1.5 h-1.5 rounded-full"
-                      style={{ backgroundColor: theme.primary }}
-                    />
-                    {feature}
-                  </motion.li>
-                ))}
-              </ul>
-            )}
-
-            {/* Development Stage */}
-            <div className="flex items-center gap-2">
-              <span
-                className="text-[10px] uppercase tracking-wider"
-                style={{ color: `${theme.text}88` }}
-              >
-                Stage:
-              </span>
-              <div className="flex gap-1">
-                {["concept", "prototype", "alpha", "beta", "production"].map((stage, i) => {
-                  const stageIndex = ["concept", "prototype", "alpha", "beta", "production"].indexOf(ip.developmentStage);
-                  return (
-                    <motion.div
-                      key={stage}
-                      className="w-2 h-2 rounded-full"
-                      animate={{
-                        backgroundColor: i <= stageIndex ? theme.primary : `${theme.text}20`,
-                        scale: i <= stageIndex ? 1 : 0.8,
-                      }}
-                      transition={{ delay: i * 0.05 }}
-                    />
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      </motion.div>
-
-      {/* Bottom accent line */}
-      <motion.div
-        className="absolute bottom-0 left-0 right-0 h-[3px] z-30"
-        animate={{
-          background: isHovered ? theme.gradient : `linear-gradient(90deg, transparent, ${ip.color}, transparent)`,
-          opacity: isHovered ? 1 : 0.3,
-        }}
-        transition={{ duration: 0.3 }}
-      />
+        </p>
+        <div className="flex items-center gap-1.5 mt-2 text-[10px] uppercase tracking-wider" style={{ color: status.color }}>
+          <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: status.color }} />
+          {status.label}
+        </div>
+      </div>
     </motion.article>
   );
 }
