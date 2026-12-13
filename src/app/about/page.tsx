@@ -139,6 +139,7 @@ export default function AboutPage() {
         </p>
         <div className="flex flex-wrap gap-3 justify-center">
           <a href="https://calendly.com/jgruver/30min" target="_blank" rel="noopener noreferrer" className="neo-pill px-6 py-3 font-semibold text-accent-cyan">Book a call</a>
+          <Link href="/profile" className="neo-pill px-6 py-3">Full profile</Link>
           <a href="https://www.linkedin.com/in/jacobgruver/" target="_blank" rel="noopener noreferrer" className="neo-pill px-6 py-3">LinkedIn</a>
           <a href="https://medium.com/@jgruver" target="_blank" rel="noopener noreferrer" className="neo-pill px-6 py-3">Writing</a>
           <a href="mailto:contact@compassionate-design.com" className="neo-pill px-6 py-3">Email</a>

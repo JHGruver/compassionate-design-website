@@ -12,6 +12,7 @@ const footerLinks = {
   ],
   company: [
     { label: "About", href: "#about" },
+    { label: "Profile", href: "/profile" },
     { label: "Investors", href: "/investors" },
   ],
   connect: [
