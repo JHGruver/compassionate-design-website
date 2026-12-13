@@ -26,41 +26,44 @@ const principles = [
 
 export default function AboutPage() {
   return (
-    <main className="pt-28 pb-24 px-4 sm:px-6 max-w-5xl mx-auto space-y-20">
-      <figure className="neo p-2 sm:p-3 overflow-hidden -mt-4">
+    <main>
+      {/* Full-bleed hero: photo as the background, text overlaid */}
+      <section className="relative isolate min-h-[100svh] flex items-end lg:items-center overflow-hidden">
         <Image
           src="/images/about/usability-workshop.png"
           alt="Jacob presenting a usability workshop in front of a whiteboard covered in a portfolio app user flow, wireframes, key UX questions and next steps"
-          width={1672}
-          height={941}
+          fill
           priority
-          sizes="(max-width: 1024px) 100vw, 1024px"
-          className="w-full h-auto rounded-[12px] sm:rounded-[16px]"
+          sizes="100vw"
+          className="object-cover object-[14%_center] lg:object-[28%_center] -z-20"
         />
-        <figcaption className="text-xs text-foreground-muted px-2 pt-3 pb-1">
-          Running a usability workshop: user goals, key questions, flows and iteration on one board.
-        </figcaption>
-      </figure>
+        {/* Legibility: darken toward the text side, and at the bottom on phones */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/70 to-background/10 lg:bg-gradient-to-l lg:from-background lg:via-background/88 lg:to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-40 -z-10 bg-gradient-to-t from-background to-transparent" />
 
-      <section className="space-y-6">
-        <AnimatedContainer animation="fadeInUp">
-          <span className="inline-block px-4 py-2 rounded-full glass text-accent-magenta text-sm font-medium">About me</span>
-        </AnimatedContainer>
-        <AnimatedContainer animation="fadeInUp" delay={0.1}>
-          <h1 className="display-lg">
-            <span className="text-foreground">I&apos;m Jacob. I design software people </span>
-            <span className="gradient-text">actually enjoy using.</span>
-          </h1>
-        </AnimatedContainer>
-        <AnimatedContainer animation="fadeInUp" delay={0.2}>
-          <p className="text-xl text-foreground-muted max-w-3xl leading-relaxed">
-            I&apos;m a UX/UI designer and the founder of Compassionate Design. For more than 11 years I&apos;ve shaped
-            products across automotive, aerospace, healthcare and AI. Outside client work, I build games, comics,
-            books and tools, because making things end to end is how I stay sharp.
-          </p>
-        </AnimatedContainer>
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-32 pb-16 lg:py-32">
+          <div className="lg:ml-auto lg:w-[55%] space-y-6">
+            <AnimatedContainer animation="fadeInUp">
+              <span className="inline-block px-4 py-2 rounded-full glass text-accent-magenta text-sm font-medium">About me</span>
+            </AnimatedContainer>
+            <AnimatedContainer animation="fadeInUp" delay={0.1}>
+              <h1 className="font-bold tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-[1.05]">
+                <span className="text-foreground">I&apos;m Jacob. I design software people </span>
+                <span className="gradient-text">actually enjoy using.</span>
+              </h1>
+            </AnimatedContainer>
+            <AnimatedContainer animation="fadeInUp" delay={0.2}>
+              <p className="text-lg sm:text-xl text-foreground/80 leading-relaxed">
+                I&apos;m a UX/UI designer and the founder of Compassionate Design. For more than 11 years I&apos;ve shaped
+                products across automotive, aerospace, healthcare and AI. Outside client work, I build games, comics,
+                books and tools, because making things end to end is how I stay sharp.
+              </p>
+            </AnimatedContainer>
+          </div>
+        </div>
       </section>
 
+      <div className="pb-24 px-4 sm:px-6 max-w-5xl mx-auto space-y-20">
       <section className="grid sm:grid-cols-3 gap-4">
         {[
           { v: "11+", l: "years designing products" },
@@ -141,6 +144,7 @@ export default function AboutPage() {
           <a href="mailto:contact@compassionate-design.com" className="neo-pill px-6 py-3">Email</a>
         </div>
       </section>
+      </div>
     </main>
   );
 }
