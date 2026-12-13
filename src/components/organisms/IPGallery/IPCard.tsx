@@ -185,7 +185,7 @@ export function IPCard({ ip, onClick }: IPCardProps) {
           fill
           className="object-cover transition-transform duration-500"
           style={{ transform: isHovered ? "scale(1.08)" : "scale(1)" }}
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          sizes="(max-width: 640px) 50vw, 33vw"
         />
         <div
           className="absolute inset-0"

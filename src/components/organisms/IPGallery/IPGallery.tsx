@@ -96,8 +96,8 @@ export function IPGallery() {
                 <div className="flex-1 h-px bg-gradient-to-r from-accent-cyan/30 to-transparent" />
               </div>
 
-              {/* Card Grid - 4 per row on desktop */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              {/* Card Grid - 3 per row on desktop */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 {sdkProducts.map((ip, index) => (
                   <motion.div
                     key={ip.id}
@@ -137,8 +137,8 @@ export function IPGallery() {
                 <div className="flex-1 h-px bg-gradient-to-r from-accent-magenta/30 to-transparent" />
               </div>
 
-              {/* Card Grid - 4 per row on desktop */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              {/* Card Grid - 3 per row on desktop */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 {investmentIPs.map((ip, index) => (
                   <motion.div
                     key={ip.id}
@@ -177,8 +177,8 @@ export function IPGallery() {
                 <div className="flex-1 h-px bg-gradient-to-r from-accent-cyan/30 to-transparent" />
               </div>
 
-              {/* Card Grid - 4 per row on desktop */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              {/* Card Grid - 3 per row on desktop */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 {labProjects.map((ip, index) => (
                   <motion.div
                     key={ip.id}
