@@ -27,6 +27,21 @@ const principles = [
 export default function AboutPage() {
   return (
     <main className="pt-28 pb-24 px-4 sm:px-6 max-w-5xl mx-auto space-y-20">
+      <figure className="neo p-2 sm:p-3 overflow-hidden -mt-4">
+        <Image
+          src="/images/about/usability-workshop.png"
+          alt="Jacob presenting a usability workshop in front of a whiteboard covered in a portfolio app user flow, wireframes, key UX questions and next steps"
+          width={1672}
+          height={941}
+          priority
+          sizes="(max-width: 1024px) 100vw, 1024px"
+          className="w-full h-auto rounded-[12px] sm:rounded-[16px]"
+        />
+        <figcaption className="text-xs text-foreground-muted px-2 pt-3 pb-1">
+          Running a usability workshop: user goals, key questions, flows and iteration on one board.
+        </figcaption>
+      </figure>
+
       <section className="space-y-6">
         <AnimatedContainer animation="fadeInUp">
           <span className="inline-block px-4 py-2 rounded-full glass text-accent-magenta text-sm font-medium">About me</span>
@@ -115,7 +130,6 @@ export default function AboutPage() {
       </section>
 
       <section className="neo p-8 text-center space-y-4">
-        <Image src="/images/team/cyborgs-leadership.png" alt="" width={96} height={96} className="mx-auto rounded-full opacity-90" />
         <h2 className="display-md">Let&apos;s make something good</h2>
         <p className="text-foreground-muted max-w-xl mx-auto">
           Hiring for a design role, or have a product that needs a careful hand? I&apos;d like to hear about it.
