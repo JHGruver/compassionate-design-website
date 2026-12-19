@@ -330,6 +330,7 @@ export const ips: IP[] = [
     orbitRadius: 2.5,
     orbitSpeed: 0.4,
     color: "#8B4513",
+    link: "https://stuffed.compassionate-design.com/",
     investorData: {
       marketSize: "$14B+ Global TCG Market",
       targetAudience: "TCG players (MTG/Pokemon), Horror/cute culture enthusiasts, Ages 18-35",
