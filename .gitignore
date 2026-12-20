@@ -45,3 +45,6 @@ admin-private/
 
 # &chill private plaintext (prototype source + plan). Only the encrypted bundle is committed.
 andchill-private/
+
+# Private family planning (plaintext). Only the encrypted copy is committed.
+nest-private/
