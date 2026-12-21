@@ -3,9 +3,11 @@
 import { useState } from "react";
 import type { NestContent } from "@/lib/nest/types";
 import type { Store } from "./useNestStore";
+import { MoneyInfographic } from "./MoneyInfographic";
 import { Bullets, Check, DecisionRow, Plain, Stepper, money } from "./ui";
 
 export function WealthTab({ content, store }: { content: NestContent; store: Store }) {
+  const [view, setView] = useState<"picture" | "walk">("picture");
   const w = content.wealth;
   const [monthly, setMonthly] = useState(w.monthly);
   const [strong, setStrong] = useState(false);
@@ -74,7 +76,11 @@ export function WealthTab({ content, store }: { content: NestContent; store: Sto
   return (
     <div className="space-y-5">
       <div className="space-y-2"><h2 className="text-2xl font-bold">Our money plan</h2><p className="text-sm text-foreground-muted max-w-2xl">{content.copy.wealthSub}</p></div>
-      <Stepper steps={steps} />
+      <div className="flex gap-2">
+        <button aria-pressed={view === "picture"} onClick={() => setView("picture")} className="neo-pill px-5 py-2.5 text-sm">Picture it</button>
+        <button aria-pressed={view === "walk"} onClick={() => setView("walk")} className="neo-pill px-5 py-2.5 text-sm">Walk through it</button>
+      </div>
+      {view === "picture" ? <MoneyInfographic content={content} /> : <Stepper steps={steps} />}
     </div>
   );
 }

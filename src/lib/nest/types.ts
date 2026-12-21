@@ -32,6 +32,17 @@ export interface NestContent {
   roadmap: { id: string; month: string; title: string; note: string }[];
   copy: Record<string, string>;
   tripItems: string[];
+  infographic: {
+    sourceLabel: string;
+    flows: { id: string; dest: string; does: string; outcome: string; attention: string; level: number; icon: "trend" | "cycle" | "bar" }[];
+    loop: { t: string; d: string }[];
+    goldSpot: number;
+    goldMath: { label: string; amount: number; kind: "base" | "cut" | "total" }[];
+    goldNote: string;
+    marks: { year: number; label: string }[];
+    guardrailRule: string;
+    guardrailShort: string[];
+  };
 }
 
 /** Collections of per-item records, so two people editing never overwrite each other's items. */
